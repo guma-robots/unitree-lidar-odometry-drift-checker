@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-odom-checker"
+version = "1.0.0"
+description = "Zero-dependency Python CLI computing ATE, RPE, frame drops, teleport spikes, and loop-closure drift for Unitree Go2, B2, and G1 LiDAR odometry trajectories (TUM / KITTI / CSV)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}
+]
+keywords = ["unitree", "unitree-go2", "unitree-b2", "unitree-g1", "lidar-odometry", "slam", "ate", "rpe", "tum", "kitti"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/guma-robots/unitree-lidar-odometry-drift-checker"
+Documentation = "https://guma-robots.github.io/unitree-lidar-odometry-drift-checker/"
+Issues = "https://github.com/guma-robots/unitree-lidar-odometry-drift-checker/issues"
+
+[project.scripts]
+unitree-odom-check = "unitree_odom_checker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

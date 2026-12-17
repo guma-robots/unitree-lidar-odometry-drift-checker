@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unitree LiDAR Odometry Drift Checker (ATE / RPE / Loop Closure)</title>
+  <meta name="description" content="Zero-dependency Python CLI computing ATE, RPE, frame drops, pose teleports, and loop-closure drift for Unitree Go2, B2, and G1 trajectories (TUM, KITTI, CSV).">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; color: #111827; line-height: 1.6; }
+    .banner { background: #f3f4f6; border-left: 4px solid #4338ca; padding: 1rem 1.25rem; margin-bottom: 1.5rem; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
+    th, td { border: 1px solid #d1d5db; padding: 0.6rem 0.75rem; text-align: left; font-size: 0.94rem; }
+    th { background: #f9fafb; }
+    code { background: #f3f4f6; padding: 0.15rem 0.35rem; border-radius: 4px; }
+    pre { background: #111827; color: #f9fafb; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+    a { color: #4338ca; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <strong>GUMA Robots &amp; JiFuBao Navigation Engineering Desk</strong><br>
+    Pre-Owned 48-Pt Inspected Robots: <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&utm_medium=banner&utm_campaign=unitree_odom_check">JiFuBao Guide</a> · <code>400-110-1606</code> · WhatsApp <code>+86 199 0379 9558</code> · <code>hello@info.robotandpet.com</code><br>
+    Browser Demos &amp; Export Desk: <a href="https://www.lllrobots.com/studio-demo/?utm_source=github_pages&utm_medium=banner&utm_campaign=unitree_odom_check">Robots Studio</a> · <a href="https://www.lllrobots.com/daq-demo/?utm_source=github_pages&utm_medium=banner&utm_campaign=unitree_odom_check">DAQ Center</a> · <code>400-160-6010</code> · <code>hi@lllrobots.com</code>
+  </div>
+
+  <h1>unitree-lidar-odometry-drift-checker</h1>
+  <p>Zero-dependency MIT-licensed Python 3.10+ CLI auditing exported Unitree <code>Go2</code>, <code>B2</code>, and <code>G1</code> LiDAR odometry trajectories (<code>TUM</code>, <code>KITTI</code>, <code>CSV</code>) for ATE, RPE, frame drops, pose jumps, and dock-to-dock loop-closure drift.</p>
+
+  <h2>Quick Commands</h2>
+  <pre>PYTHONPATH=src python3 -m unitree_odom_checker.cli demo --profile b2-industrial
+PYTHONPATH=src python3 -m unitree_odom_checker.cli eval --est examples/b2_patrol_est.tum --gt examples/b2_patrol_gt.tum --profile b2-industrial
+PYTHONPATH=src python3 -m unitree_odom_checker.cli loop --est examples/go2_drift_reject.csv --profile go2-edu --format json</pre>
+
+  <h2>Robot Drift Ceilings</h2>
+  <table>
+    <thead>
+      <tr><th>Profile</th><th>Max Speed</th><th>ATE (Warn / Reject)</th><th>RPE (Warn / Reject)</th><th>Loop Drift % (Warn / Reject)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>go2-edu</code></td><td>6.0 m/s</td><td>0.15 m / 0.50 m</td><td>0.05 m / 0.20 m</td><td>1.0% / 3.0%</td></tr>
+      <tr><td><code>b2-industrial</code></td><td>8.0 m/s</td><td>0.12 m / 0.40 m</td><td>0.05 m / 0.18 m</td><td>0.8% / 2.5%</td></tr>
+      <tr><td><code>g1-edu</code></td><td>4.0 m/s</td><td>0.12 m / 0.40 m</td><td>0.04 m / 0.15 m</td><td>0.8% / 2.5%</td></tr>
+    </tbody>
+  </table>
+
+  <p>Source code &amp; v1.0.0 release: <a href="https://github.com/guma-robots/unitree-lidar-odometry-drift-checker">guma-robots/unitree-lidar-odometry-drift-checker</a> · <a href="ODOM_GATES_ZH_EN.md">Bilingual Matrix</a></p>
+</body>
+</html>
